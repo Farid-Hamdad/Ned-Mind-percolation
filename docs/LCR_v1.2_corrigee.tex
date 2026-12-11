@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb, amsfonts, amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\newtheorem{prop}{Proposition}
+\theoremstyle{remark}
+\newtheorem{rem}{Remarque}
+
+\newcommand{\dd}{\mathrm{d}}
+
+\title{\textbf{Théorie LCR : Loi de Cohérence Réflexive}\\
+\large Version corrigée v1.2 : loi de seuil et d'amplitude}
+\author{Farid Hamdad \\ ORCID: 0009-0009-2097-1625 \\ \texttt{farid.hamdad@ned-mind.org}}
+\date{11 décembre 2026 (v1.2, corrige la v1.0 du 8 décembre 2025)}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+La LCR est présentée ici comme une loi de seuil et d'amplitude pour l'émergence d'un mode collectif cohérent dans un réseau récurrent à fuite. Par linéarisation autour de l'état nul, l'amplitude $C$ du mode dominant obéit à $\dot C=(g-1)\,\delta\,C$, où $g=\eta\varphi_1\kappa/\delta$ combine le gain réflexif, la connectivité effective (le rayon spectral du graphe) et la dissipation. La saturation donne la forme normale $\dot C=(g-1)\delta C-\beta C^{3}$. Nous en tirons des prédictions quantitatives (seuil $g=1$ indépendant de la topologie, amplitude en $\sqrt{g-1}$, ralentissement critique, rôle d'un délai vrai) et nous les vérifions numériquement sur des graphes aléatoires et à loi de puissance. La v1.2 ajoute l'hystérésis sur réseau, la percolation en taille finie, l'ablation de hubs et un test de l'estimateur de délai. Cette version corrige la v1.0 : $\tau$ n'est pas un délai, le seuil est spectral et non un seuil de percolation, une équation linéaire exclut l'hystérésis, et les résultats expérimentaux de la v1.0 ne sont pas repris tant que leurs définitions ne sont pas publiées.
+\end{abstract}
+
+\section{Portée}
+
+La LCR décrit \emph{quand} et \emph{avec quelle amplitude} un ordre collectif apparaît dans un réseau de la forme \eqref{eq:modele}. Elle ne décrit ni la régulation vers une cible $C^{*}$, ni une propriété cognitive ou de conscience. Un régulateur de cohérence est un objet distinct, qui peut agir sur les paramètres de la loi (par exemple $\eta$) ; il n'est pas traité ici.
+
+\section{Modèle et définition de la cohérence}
+
+Soit un réseau de $N$ unités d'état $A_i(t)\in\mathbb{R}$ :
+\begin{equation}
+\frac{\dd A_i}{\dd t}=-\delta A_i+\eta\sum_{j}W_{ij}\,\varphi(A_j),
+\label{eq:modele}
+\end{equation}
+avec $\delta>0$ la dissipation, $\eta>0$ le gain de propagation, $W$ symétrique, $W_{ij}\ge 0$, connexe. La non-linéarité $\varphi$ est impaire et saturante : $\varphi(x)=\varphi_1x-\varphi_3x^{3}+O(x^{5})$, avec $\varphi_1>0$ et $\varphi_3>0$ (pour $\tanh$ : $\varphi_1=1$, $\varphi_3=1/3$).
+
+Soit $\kappa=\lambda_{\max}(W)$ le rayon spectral et $v$ le vecteur propre de Perron associé, normalisé par $\|v\|_2=1$ (il est à composantes positives pour un graphe connexe). On définit la \textbf{cohérence collective} comme l'amplitude du mode dominant :
+\begin{equation}
+C(t)=\langle v,A(t)\rangle .
+\end{equation}
+Toute autre mesure (cosinus avec un but, synchronisation) doit être définie séparément et ne se confond pas avec $C$.
+
+\section{Loi canonique}
+
+\begin{prop}[loi linéarisée]\label{prop:lin}
+Pour $\|A\|$ petit,
+\begin{equation}
+\frac{\dd C}{\dd t}=(g-1)\,\delta\,C+O(\|A\|^{3}),\qquad g:=\frac{\eta\,\varphi_1\,\kappa}{\delta}.
+\label{eq:LCR}
+\end{equation}
+\end{prop}
+
+Avec $\tau:=1/\delta$ (temps de relaxation), $\Phi:=\eta\varphi_1$ (gain réflexif) et le temps exprimé en unités de $\tau$, on retrouve $g=\tau\kappa\Phi$ et l'équation $\dot C=(\tau\kappa\Phi-1)C$ de la v1.0, avec une dérivation et une signification précise de chaque terme. Les trois régimes sont :
+\begin{itemize}
+\item $g>1$ : émergence, croissance exponentielle de taux $(g-1)\delta$ tant que l'on reste dans le régime linéaire ;
+\item $g=1$ : point critique, avec ralentissement critique (temps caractéristique $1/(|g-1|\delta)$) ;
+\item $g<1$ : extinction exponentielle, de demi-vie $\ln 2/((1-g)\delta)$. Il n'y a pas de « mort » en temps fini : un effondrement doit être défini par un seuil sur $C$.
+\end{itemize}
+
+\section{Saturation et amplitude}
+
+La croissance exponentielle est bornée par la saturation de $\varphi$.
+
+\begin{prop}[forme normale]\label{prop:nl}
+Près du seuil, avec un écart spectral ($\lambda_2<\kappa$) qui asservit les modes transverses,
+\begin{equation}
+\frac{\dd C}{\dd t}=(g-1)\,\delta\,C-\beta\,C^{3},\qquad \beta=\eta\,\varphi_3\,\kappa\sum_i v_i^{4}.
+\label{eq:normale}
+\end{equation}
+L'amplitude d'équilibre est $C_*^{2}=(g-1)\delta/\beta$. Pour un mode uniforme ($v_i=N^{-1/2}$), l'amplitude quadratique moyenne par unité est $a^{2}=C_*^{2}/N=\varphi_1(g-1)/(g\,\varphi_3)$, soit $3(g-1)/g$ pour $\tanh$.
+\end{prop}
+
+Prédictions qui en découlent et qui sont testables : (P1) le seuil est à $g=1$, quels que soient $N$ et la topologie, à condition de calculer $\kappa$ sur le graphe réel ; (P2) l'amplitude croît comme $\sqrt{g-1}$ ; (P3) le temps de relaxation diverge en $1/|g-1|$ ; (P4) il n'y a pas d'hystérésis tant que $\varphi_3>0$.
+
+\section{Hystérésis}
+
+Une équation linéaire ou de forme \eqref{eq:normale} n'a qu'un seuil. Deux seuils distincts (naissance et extinction) exigent un terme sous-critique, par exemple si le gain ou les poids augmentent avec l'activité. À l'ordre quintique :
+\begin{equation}
+\frac{\dd C}{\dd t}=\varepsilon\,\delta\,C+\alpha\,C^{3}-\gamma\,C^{5},\qquad \varepsilon=g-1,\ \alpha>0,\ \gamma>0 .
+\label{eq:hyst}
+\end{equation}
+
+\begin{prop}[deux seuils]\label{prop:hyst}
+Des équilibres non nuls existent si et seulement si $\varepsilon\ge-\alpha^{2}/(4\gamma\delta)$ ; la branche stable est $C^{2}=\bigl[\alpha+\sqrt{\alpha^{2}+4\gamma\delta\varepsilon}\bigr]/(2\gamma)$. En balayage montant, l'état cohérent naît à $g=1$ ; en balayage descendant, il s'éteint à $g_{\rm mort}=1-\alpha^{2}/(4\gamma\delta)$.
+\end{prop}
+
+Si $g$ est proportionnel à la densité $\rho$ (régime dense, section~\ref{sec:perco}), alors $\rho_{\rm mort}/\rho_{\rm naissance}=g_{\rm mort}<1$. D'autres mécanismes peuvent aussi produire une extinction (fragmentation du graphe) ; la section~\ref{sec:proto} donne le test qui les distingue.
+
+\section{Rôle d'un délai}
+
+Un délai $\theta$ dans la boucle donne $\dot C=-\delta C(t)+g\delta\,C(t-\theta)$.
+
+\begin{prop}[délai]\label{prop:delai}
+(i) Le seuil reste $g=1$ quel que soit $\theta$ : pour $g<1$, aucune racine caractéristique n'a de partie réelle positive ou nulle. (ii) Pour $g>1$, le taux de croissance $s$ est la racine réelle de $s/\delta+1=g\,e^{-s\theta}$ ; il décroît quand $\theta$ augmente, et vaut $(g-1)\delta$ pour $\theta=0$.
+\end{prop}
+
+Un délai ne peut donc pas produire un facteur $\tau$ multiplicatif dans la loi : il ralentit la croissance sans déplacer le seuil. Le $\tau$ de la v1.0 est le temps de relaxation $1/\delta$. Un délai devient décisif dans une boucle de régulation à rétroaction négative (oscillations de type Hopf), ce qui sort du cadre de cette loi.
+
+\section{Seuil d'activation et seuil de percolation}\label{sec:perco}
+
+Deux seuils différents ne doivent pas être confondus. Le seuil d'\emph{activation} est $g=1$, c'est-à-dire $\eta\varphi_1\kappa=\delta$ : il porte sur le rayon spectral. Le seuil de \emph{percolation} est celui de la composante géante (pour un graphe aléatoire de type Erdős--Rényi : degré moyen $1$, soit $\rho\simeq 1/N$).
+
+Dans le régime dense d'un graphe aléatoire de poids moyen $\bar w$ (degré moyen $\gg\ln N$), $\kappa\simeq N\rho\bar w$, d'où
+\begin{equation}
+\rho_{\rm act}=\frac{\delta}{\eta\varphi_1\,N\bar w}=\frac{1}{N\bar w\,\tau\Phi},\qquad \rho_{\rm perc}\simeq\frac1N,\qquad \frac{\rho_{\rm act}}{\rho_{\rm perc}}=\frac{\delta}{\eta\varphi_1\bar w}.
+\end{equation}
+Dans le régime épars, $\kappa\ge\sqrt{\Delta_{\max}}$ (degré maximal) : les nœuds de fort degré dominent et l'activation peut précéder la percolation. Le seuil $\rho_c$ n'est donc pas une propriété de la topologie seule, il dépend de $\eta/\delta$.
+
+La mesure en taille finie (section~\ref{sec:num}, tableau~\ref{tab:perc}) montre que, dans le régime épars, les deux seuils sont un degré moyen de l'ordre de $1$ à $1{,}5$ : $\rho_c\propto 1/N$, et non une constante.
+
+\section{Vérification numérique}\label{sec:num}
+
+Le script \texttt{lcr\_verif.py} (joint, graine fixée, 12 s d'exécution) intègre \eqref{eq:modele} par Euler ($\varphi=\tanh$, $\delta=1$, pas $0{,}1$, durée $800$) et fixe $\eta=g/\kappa$ avec $\kappa$ calculé sur le graphe. Les graphes sont de type Erdős--Rényi (degré moyen $40$, $50$, $60$ pour $N=200$, $400$, $800$) et Barabási--Albert ($N=400$, $m=10$). Il s'agit d'une vérification du modèle, pas d'une validation sur NeD-Mind. Le script \texttt{nedmind\_lcr\_bench.py} (graine $11$, 38 s) réalise les expériences E1 à E4 ci-dessous avec les mêmes conventions ($\delta=1$, pas d'Euler $0{,}2$).
+
+\paragraph{Seuil et amplitude (P1, P2).} Pour $g=0{,}90$ et $g=0{,}98$, l'amplitude est nulle dans tous les cas. Pour $g>1$ elle est positive. Le tableau compare l'amplitude quadratique moyenne mesurée à la prévision de la proposition~\ref{prop:nl}, calculée avec le $v$ réel du graphe.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrcccc}
+\toprule
+Graphe & $N$ & $\kappa$ & $g=0{,}98$ & $g=1{,}02$ & $g=1{,}10$ & $g=1{,}50$\\
+\midrule
+ER ($\bar d=40$) & 200 & 40,43 & 0 / 0 & 0,2369 / 0,2339 & 0,5357 / 0,5037 & 1,2595 / 0,9645\\
+ER ($\bar d=50$) & 400 & 50,77 & 0 / 0 & 0,2376 / 0,2346 & 0,5372 / 0,5051 & 1,2623 / 0,9673\\
+ER ($\bar d=60$) & 800 & 60,68 & 0 / 0 & 0,2379 / 0,2349 & 0,5377 / 0,5057 & 1,2629 / 0,9683\\
+BA ($m=10$) & 400 & 31,51 & 0 / 0 & 0,1044 / 0,1021 & 0,2446 / 0,2199 & 0,6809 / 0,4212\\
+\bottomrule
+\end{tabular}
+\caption{Amplitude mesurée / amplitude prévue par la forme normale. Le seuil est à $g=1$ pour les quatre graphes. L'écart à la prévision est de $1$ à $2{,}5\,\%$ à $g=1{,}02$, de $6$ à $11\,\%$ à $g=1{,}10$ et de $30$ à $62\,\%$ à $g=1{,}50$, hors du régime faiblement non linéaire.}
+\end{table}
+
+\paragraph{Hystérésis (proposition~\ref{prop:hyst}).} Intégration de \eqref{eq:hyst} avec $\alpha=\gamma=1$, $\delta=1$ et un balayage de $\varepsilon$ par pas de $0{,}01$ : l'état cohérent apparaît vers $\varepsilon\simeq 0{,}02$ (théorie : $0$ ; le léger retard vient du ralentissement critique) et s'éteint vers $\varepsilon\simeq-0{,}26$ (théorie : $-0{,}25$).
+
+\paragraph{Délai (proposition~\ref{prop:delai}).} Taux de croissance $s$ (en unités de $\delta$), racine de $s+1=g\,e^{-s\theta}$ :
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rrrr}
+\toprule
+$\theta$ & $g=0{,}95$ & $g=1{,}05$ & $g=2{,}0$\\
+\midrule
+0 & $-0{,}0500$ & $+0{,}0500$ & $+1{,}0000$\\
+0,25 & $-0{,}0404$ & $+0{,}0396$ & $+0{,}6852$\\
+0,5 & $-0{,}0338$ & $+0{,}0329$ & $+0{,}5325$\\
+1 & $-0{,}0255$ & $+0{,}0245$ & $+0{,}3748$\\
+2 & $-0{,}0170$ & $+0{,}0163$ & $+0{,}2393$\\
+\bottomrule
+\end{tabular}
+\caption{Le signe de $s$ ne change pas avec $\theta$ (seuil indépendant du délai) et $|s|$ diminue quand $\theta$ augmente. Une simulation directe de l'équation à retard pour $g=2$, $\theta=1$ donne $0{,}3748$, égal à la racine.}
+\end{table}
+
+\paragraph{Hystérésis sur réseau (E1).} Balayage de $g$ à la montée puis à la descente sur un graphe d'Erdős--Rényi ($N=300$, degré moyen $24$, $\kappa=24{,}75$), avec un germe de nucléation de $2\cdot 10^{-3}$ à chaque pas de la montée. Pour $\varphi=\tanh$ (supercritique), naissance et extinction ont lieu toutes deux à $g=1{,}02$ (pas de grille $0{,}02$), avec une amplitude de $0{,}22$ à la naissance : transition continue, sans hystérésis. Pour $\varphi(x)=\tanh(x+2x^{3})$ (terme sous-critique, $\varphi_3<0$), l'état naît à $g=1{,}02$ avec une amplitude de $0{,}95$ et ne s'éteint qu'à $g=0{,}80$ : saut d'amplitude et boucle d'hystérésis de largeur $0{,}22$.
+
+\paragraph{Percolation en taille finie (E2).} Degré moyen auquel la fraction de nœuds de la composante géante atteint $0{,}5$ (percolation), et auquel la fraction de nœuds actifs ($A>0{,}05$) atteint $0{,}5$ (activation), pour des graphes d'Erdős--Rényi (12 par point, $\delta=1$) :
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rccc}
+\toprule
+$N$ & percolation & activation, $\eta=0{,}5$ & activation, $\eta=1$\\
+\midrule
+16 & 1,07 & 1,24 & 1,01\\
+64 & 1,41 & 1,34 & 1,03\\
+256 & 1,44 & 1,34 & 1,01\\
+1024 & 1,45 & 1,31 & 1,02\\
+\bottomrule
+\end{tabular}
+\caption{Degré moyen au seuil. Il varie peu avec $N$, donc la densité critique suit $1/N$.}
+\label{tab:perc}
+\end{table}
+
+Les deux valeurs publiées entrent dans cette échelle : $0{,}055$ à $N=16$ correspond à un degré moyen de $0{,}88$, et $10^{-4}$ à $N=10^{4}$ à un degré moyen de $1{,}0$. Pour $\eta=1$, l'activation précède la percolation ($1{,}02$ contre $1{,}45$), ce qui montre que $\rho_c$ dépend de $\eta/\delta$ et pas seulement de la topologie. La formule du régime dense de la section~\ref{sec:perco} ne s'applique pas ici, le degré moyen restant de l'ordre de $1$, très inférieur à $\ln N$.
+
+\paragraph{Ablation (E3).} Graphes de $N=300$ nœuds (Barabási--Albert $m=12$ et Erdős--Rényi de degré moyen $24$), $g_0=1{,}5$, ablation d'une fraction $f$ de nœuds (les plus connectés, ou tirés au hasard avec 4 tirages), puis relaxation de $300$ unités de temps. L'effondrement est la première fraction pour laquelle l'amplitude des survivants passe sous $0{,}05$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llccc}
+\toprule
+Graphe, $\varphi$ & ablation & $f$ d'effondrement & $f$ où $g<1$ & $g_{\rm après}$ à l'effondrement\\
+\midrule
+BA, sup. & hubs & 0,05 & 0,05 & 0,93\\
+BA, sup. & aléatoire & 0,35 & 0,35 & 0,95\\
+BA, sous-crit. & hubs & 0,10 & 0,05 & 0,66\\
+BA, sous-crit. & aléatoire & 0,45 & 0,35 & 0,74\\
+ER, sup. & hubs & 0,25 & 0,25 & 0,95\\
+ER, sup. & aléatoire & 0,40 & 0,35 & 0,93\\
+ER, sous-crit. & hubs & 0,35 & 0,25 & 0,78\\
+ER, sous-crit. & aléatoire & 0,50 & 0,35 & 0,77\\
+\bottomrule
+\end{tabular}
+\caption{Ablation de hubs et de nœuds aléatoires. $g_{\rm après}=\eta\kappa_{\rm après}/\delta$.}
+\end{table}
+
+Pour $\varphi$ supercritique, l'effondrement a lieu là où $g_{\rm après}$ passe sous $1$ (à un pas de grille près ; $0{,}40$ contre $0{,}35$ pour ER aléatoire, près du seuil) et l'amplitude décroît d'abord continûment. Pour $\varphi$ sous-critique, il est retardé ($g_{\rm après}$ de $0{,}66$ à $0{,}78$, à comparer à l'extinction à $0{,}80$ mesurée en E1) et abrupt : l'amplitude passe de $0{,}32$--$0{,}73$ à $0$ en un pas de grille. L'ablation de hubs dans le graphe de Barabási--Albert fait passer $g$ de $1{,}50$ à $0{,}93$ en un seul pas de $5\,\%$ : une chute « en un pas » vient alors du saut de $g$ lui-même, pas d'une transition du premier ordre.
+
+\paragraph{Mesure d'un délai (E4).} L'estimateur du dépôt NeD-Mind (logique de \texttt{reflexive\_monitor} reproduite : maximum de la corrélation croisée sur les retards strictement positifs, seuil $0{,}08$) renvoie, sur deux bruits blancs indépendants, un retard dans $2951$ fenêtres sur $2951$, tous positifs, de médiane $8$ (intervalle interquartile $4$--$15$) ; avec des bruits AR(1) de coefficient $0{,}9$ la médiane est $9$ ($3$--$15$). Un test par surrogats (décalages circulaires, $99$ tirages, retards de $-10$ à $10$) déclare $6{,}2\,\%$ des fenêtres significatives sur bruit blanc ($5\,\%$ attendu) et $10{,}3\,\%$ sur AR(1) (test un peu libéral quand le signal est très autocorrélé). Un délai ne se mesure donc qu'avec les deux signes de retard, une normalisation par le recouvrement et des surrogats.
+
+\section{Ce que la v1.0 affirmait et n'est pas repris}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{4.6cm}p{5.2cm}p{5cm}}
+\toprule
+Affirmation de la v1.0 & Problème & Traitement dans la v1.1\\
+\midrule
+$\tau$ est un « délai réflexif » & un délai ne déplace pas le seuil et ralentit la croissance & $\tau=1/\delta$, temps de relaxation (section~3)\\
+$\rho_c=f(\tau,\alpha,\lambda,\mu,\text{topologie})$ & paramètres non définis & $\rho_{\rm act}=1/(N\bar w\tau\Phi)$ en régime dense (section~7)\\
+« confirment à 95\,\% » ($0{,}062$ contre $0{,}150$) & $0{,}062/0{,}150\simeq 41\,\%$ & non repris, écart à expliquer\\
+deux seuils, $0{,}062$ et $10^{-4}$ & impossible avec une loi linéaire ; $10^{-4}=1/N$ pour $N=10^{4}$ est un degré moyen de $1$ & degré moyen au seuil $\simeq 1$ à $1{,}5$ pour $N$ de $16$ à $1024$ (section~8) ; hystérésis réelle seulement si $\varphi$ est sous-critique (section~5)\\
+collapse à l'étape 126, viabilité $0{,}049$ & « viabilité » et critère de collapse non définis ; une viabilité de $0{,}049$ est incohérente avec un seuil à $1$ sauf définition différente & à publier avec les journaux\\
+« tout système avec feedback interne » & non réfutable & restreint aux réseaux de la forme \eqref{eq:modele}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Protocole de test sur NeD-Mind}\label{sec:proto}
+
+\begin{enumerate}
+\item Définir $C$ comme ci-dessus et enregistrer à chaque étape $\kappa(t)=\lambda_{\max}(W(t))$ du graphe réel (la plasticité rend $W$ dépendant du temps), puis $g(t)=\eta\varphi_1\kappa(t)/\delta$.
+\item Tracer l'amplitude en fonction de $g$ : la prédiction (P1) est un seuil à $g=1$ ; (P2) une amplitude en $\sqrt{g-1}$ près du seuil.
+\item Utiliser au moins 10 graines par réglage, avec intervalles de confiance, et des témoins : graphes aléatoires de même distribution de degrés, terme d'attraction vers le but coupé, plasticité coupée.
+\item Ces points sont réalisés sur le modèle en section~8 (E1 à E3) ; ils restent à réaliser sur le pipeline NeD-Mind. Balayer $\rho$ à la hausse puis à la baisse pour mesurer l'hystérésis. Pour distinguer l'hystérésis de la fragmentation, faire varier $N$ (par exemple $10^{3}$, $10^{4}$, $10^{5}$) : une extinction qui suit $\rho\simeq 1/N$ est de la percolation ; une extinction à $g_{\rm mort}=1-\alpha^{2}/(4\gamma\delta)$ indépendante de $N$ est de l'hystérésis.
+\item Documenter la cohérence journalisée : dans les journaux v10.4G, elle ne coïncide pas avec $\cos(\langle A\rangle,G)$ calculé à partir de \texttt{A\_mean\_final} et de \texttt{GLOBAL\_GOAL} ($0{,}880$ et $0{,}885$ contre $0{,}928$ et $0{,}930$ rapportés).
+\end{enumerate}
+
+\section{Limites}
+
+La loi canonique et la forme normale ne valent que près du seuil, pour un graphe symétrique connexe et fixe (ou lentement variable) et un écart spectral non nul. Les vérifications numériques portent sur le modèle \eqref{eq:modele}, avec une seule fonction $\varphi=\tanh$ et quatre graphes. Elles ne prouvent pas que NeD-Mind suive la loi : c'est l'objet du protocole de la section~10. Le banc s'arrête à $N=1024$, n'utilise que des graphes Erdős--Rényi et Barabási--Albert, ne comprend pas la plasticité de $W$ et repose sur une graine unique. Les résultats à $N=10^{4}$ de la v1.0 ne sont pas reproduits ici.
+
+\section{Reproductibilité et licence}
+
+Les scripts \texttt{lcr\_verif.py} (première partie de la section~8) et \texttt{nedmind\_lcr\_bench.py} avec \texttt{make\_figure.py} (expériences E1 à E4, graine $11$, 38 s) reproduisent toutes les valeurs de la section~8. Le README corrigé du dépôt Ned-Mind-percolation reprend ces constats. Le dépôt Zenodo de la v1.0 (DOI : 10.5281/zenodo.17829480) reste celui des journaux de la v1.0. Ce document est publié sous licence \textbf{CC BY 4.0 International}.
+
+\appendix
+
+\section{Démonstrations}
+
+\paragraph{Propositions~\ref{prop:lin} et~\ref{prop:nl}.} Comme $W$ est symétrique, $v^{\top}W=\kappa v^{\top}$. En projetant \eqref{eq:modele} sur $v$ :
+\[
+\dot C=-\delta C+\eta\kappa\,v^{\top}\varphi(A)=(\eta\varphi_1\kappa-\delta)\,C-\eta\kappa\varphi_3\sum_i v_iA_i^{3}+O(\|A\|^{5}),
+\]
+ce qui donne \eqref{eq:LCR} avec $g=\eta\varphi_1\kappa/\delta$. Près du seuil, les modes transverses décroissent (écart spectral) et sont asservis à $A\simeq Cv$ ; alors $\sum_i v_iA_i^{3}=C^{3}\sum_i v_i^{4}$ et l'on obtient \eqref{eq:normale}. Pour $v_i=N^{-1/2}$, $\sum_i v_i^{4}=1/N$, $\beta=\eta\varphi_3\kappa/N=g\delta\varphi_3/(\varphi_1N)$ et $C_*^{2}/N=\varphi_1(g-1)/(g\varphi_3)$.
+
+\paragraph{Proposition~\ref{prop:hyst}.} Les équilibres non nuls vérifient $\varepsilon\delta+\alpha C^{2}-\gamma C^{4}=0$, soit $C^{2}=[\alpha\pm\sqrt{\alpha^{2}+4\gamma\delta\varepsilon}]/(2\gamma)$, réel si et seulement si $\varepsilon\ge-\alpha^{2}/(4\gamma\delta)$. La racine $+$ est stable, la racine $-$ instable (pour $\varepsilon<0$), et l'origine est stable pour $\varepsilon<0$ et instable pour $\varepsilon>0$.
+
+\paragraph{Proposition~\ref{prop:delai}.} L'équation caractéristique est $s=-\delta+g\delta\,e^{-s\theta}$. (i) Pour $0\le g<1$ et $\mathrm{Re}\,s\ge 0$, on aurait $|s+\delta|\ge\delta>g\delta\ge|g\delta e^{-s\theta}|$, ce qui est contradictoire. (ii) Pour $g>1$, $F(s,\theta)=s+\delta-g\delta e^{-s\theta}$ est négative en $s=0$ et tend vers $+\infty$, d'où une racine réelle positive ; $\partial_sF>0$ et $\partial_\theta F=g\delta s\,e^{-s\theta}>0$ pour $s>0$, donc $\dd s/\dd\theta=-\partial_\theta F/\partial_sF<0$.
+
+\end{document}
