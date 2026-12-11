@@ -1,0 +1,8 @@
+phi=0.5 k= 4 argmax corr: [np.int64(12), np.int64(19), np.int64(4)]  argmax|corr|: [np.int64(-2), np.int64(-2), np.int64(-2)]  max corr: [np.float64(0.01), np.float64(0.02), np.float64(0.0)]
+phi=0.5 k= 8 argmax corr: [np.int64(-15), np.int64(16), np.int64(4)]  argmax|corr|: [np.int64(-3), np.int64(-4), np.int64(-4)]  max corr: [np.float64(0.01), np.float64(0.02), np.float64(-0.0)]
+phi=0.5 k=16 argmax corr: [np.int64(11), np.int64(17), np.int64(-20)]  argmax|corr|: [np.int64(-7), np.int64(-4), np.int64(-5)]  max corr: [np.float64(0.01), np.float64(0.02), np.float64(-0.01)]
+phi=0.5 k=32 argmax corr: [np.int64(5), np.int64(16), np.int64(17)]  argmax|corr|: [np.int64(-12), np.int64(-17), np.int64(-16)]  max corr: [np.float64(0.01), np.float64(0.01), np.float64(-0.01)]
+phi=0.9 k= 4 argmax corr: [np.int64(11), np.int64(17), np.int64(18)]  argmax|corr|: [np.int64(-1), np.int64(-1), np.int64(-2)]  max corr: [np.float64(0.01), np.float64(0.02), np.float64(0.01)]
+phi=0.9 k= 8 argmax corr: [np.int64(8), np.int64(16), np.int64(-20)]  argmax|corr|: [np.int64(-4), np.int64(-4), np.int64(-4)]  max corr: [np.float64(0.01), np.float64(0.01), np.float64(0.0)]
+phi=0.9 k=16 argmax corr: [np.int64(10), np.int64(16), np.int64(15)]  argmax|corr|: [np.int64(-5), np.int64(-7), np.int64(-10)]  max corr: [np.float64(0.0), np.float64(-0.0), np.float64(-0.0)]
+phi=0.9 k=32 argmax corr: [np.int64(18), np.int64(17), np.int64(17)]  argmax|corr|: [np.int64(-19), np.int64(-20), np.int64(-11)]  max corr: [np.float64(-0.0), np.float64(-0.0), np.float64(-0.0)]

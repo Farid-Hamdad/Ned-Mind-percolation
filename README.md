@@ -68,6 +68,9 @@ collapse" after hub ablation is the jump of g itself, not evidence of a first-or
 behaviour and hysteresis need a subcritical nonlinearity. A lead time returned by this estimator is, on noise, a median of 8 steps, so it
 cannot be read as anticipation without a surrogate test.
 
+Earlier checks (v10.4G result files, repository analysis, small simulations of the formalism) are listed in
+[`bench/NEDMIND_TESTS.md`](bench/NEDMIND_TESTS.md).
+
 ## What is still open
 
 * the same protocol on the real NeD-Mind pipeline (measure κ on the actual W(t), ≥ 10 seeds, controls with the

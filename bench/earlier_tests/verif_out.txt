@@ -1,0 +1,33 @@
+== LCR scalaire corrigée ==
+eta*lam=0.1  |e|_final=0.5  borne eta*Fm/(1-|1-eta*lam|)=0.5  (Fm/lam=0.5)
+eta*lam=0.5  |e|_final=0.5  borne eta*Fm/(1-|1-eta*lam|)=0.5  (Fm/lam=0.5)
+eta*lam=1.0  |e|_final=0.5  borne eta*Fm/(1-|1-eta*lam|)=0.5  (Fm/lam=0.5)
+eta*lam=1.9  |e|_final=0.5  borne eta*Fm/(1-|1-eta*lam|)=9.5  (Fm/lam=0.5)
+eta*lam=2.1  |e|_final=0.0942  borne eta*Fm/(1-|1-eta*lam|)=inf  (Fm/lam=0.5)
+
+== Seuils : percolation (GCC) vs activation (rayon spectral), eta=0.2, lam=0.3, w=1 ==
+deg moy | GCC | eta*lmax/lam | activité moy |A|
+  0.5  | 0.04 | 1.28        | 0.064
+  1.0  | 0.24 | 1.71        | 0.415
+  1.5  | 0.57 | 1.93        | 0.739
+  2.0  | 0.78 | 2.15        | 1.076
+  3.0  | 0.94 | 2.78        | 1.860
+  5.0  | 0.99 | 4.07        | 3.278
+
+== Théorème 3 : témoins ==
+W=0, S=G : C=1.000, GCC=0.005  (cohérence sans aucune structure)
+S=0, W dense (d=10), sans terme but : C moyen=0.354, ecart-type=0.000, min=0.35, max=0.35
+W=0, S=0, terme but g=0.3 : C=1.000
+
+== Borne ISS de NeD-Mind corrigé (terme but g) ==
+max_t ||<A>-G|| après transitoire = 8.634 ; borne sup||F||/(lam+g) = 9.053 ; C finale=0.409
+
+== Théorème 2 : distance W_post-W_pre vs bruit d'exécution ==
+témoin sans ablation, 2 bruits différents : 0.240
+ablation vs sans ablation, même bruit       : 0.000
+ablation vs ablation, 2 bruits différents   : 0.584
+GCC finale: sans abl 0.25, avec abl 0.25 ; densité: 0.245 / 0.245
+
+real	0m5.233s
+user	0m4.894s
+sys	0m0.124s
